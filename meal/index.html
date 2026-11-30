@@ -1194,7 +1194,7 @@ function rcTotal(lines){const sc=new Map();lines.forEach(l=>{if(!RC_TOTKW.test(l
     const v=String(best);for(let i=0;i<v.length;i++){const n=+(v.slice(0,i)+v.slice(i+1));if(n>=100&&near(n))cands.push(n)}
     if(cands.length)best=cands.sort((x,y)=>Math.abs(x-sum)-Math.abs(y-sum))[0]}
   return best}
-const RC_ALIAS=[["너구리","라면"],["신라면","라면"],["짜파게티","라면"],["진라면","라면"],["안성탕면","라면"],["감귤","귤"],["햇반","즉석밥"],["즉석밥","즉석밥"],["콜라","콜라"],["사이다","사이다"],["맥주","맥주"],["잡채","잡채"]];
+const RC_ALIAS=[["대란","계란"],["특란","계란"],["왕란","계란"],["교자","만두"],["물만두","만두"],["앞다리","돼지고기"],["뒷다리","돼지고기"],["삼겹","삼겹살"],["닭가슴","닭가슴살"],["너구리","라면"],["신라면","라면"],["짜파게티","라면"],["진라면","라면"],["안성탕면","라면"],["감귤","귤"],["햇반","즉석밥"],["즉석밥","즉석밥"],["콜라","콜라"],["사이다","사이다"],["맥주","맥주"],["잡채","잡채"]];
 function rcDictItems(lines){const seen=new Set(),out=[];lines.forEach(l=>{if(/주\s*소|전\s*화|대\s*표|사업자|홈페이지|회원|고객|포인트|영업/.test(l))return;
   const c=l.replace(/[^가-힣a-zA-Z\s]/g," ");let name=null;
   for(const [w,to] of RC_ALIAS)if(c.replace(/\s/g,"").includes(w)){name=to;break}
@@ -1233,6 +1233,24 @@ async function rcLocalPhoto(file){V.rc.busy=true;rcMsg("영수증 글자를 읽�
   catch(e){OCRW=stage==="준비"?null:OCRW;const why=String(e&&(e.message||e)).slice(0,80);
     V.rc.msg=stage==="준비"?`글자 인식 준비에 실패했어요. 인터넷 연결을 확인하고 다시 해주세요. (${why})`:stage==="사진 열기"?`이 사진 형식을 열 수 없어요. 스크린샷이나 JPG 사진으로 다시 해주세요. (${why})`:`사진을 읽지 못했어요. 밝은 곳에서 영수증을 평평하게 다시 찍어주세요. (${why})`}
   V.rc.busy=false;renderAll()}
+const SHOPS=[["쿠팡","쿠팡"],["컬리","컬리"],["SSG","SSG"],["이마트","이마트몰"],["홈플러스","홈플러스"],["오아시스","오아시스"],["롯데","롯데ON"],["네이버","네이버 장보기"],["GS","GS더프레시"],["배민","배민 장보기"]];
+function parseOnline(t){const L=rcNorm(t).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const shop=(SHOPS.find(([k])=>t.includes(k))||[0,"온라인 장보기"])[1];
+  let total=0;const tl=L.filter(l=>/결\s*제\s*금\s*액|총\s*[결주]|최\s*종|합\s*계|상\s*품\s*금\s*액/.test(l)&&!/할\s*인|적\s*립|배\s*송\s*비|쿠\s*폰/.test(l));
+  const pick=ls=>{let best=0;ls.forEach(l=>rcAmts(l).forEach(n=>{if(n>best)best=n}));return best};
+  total=pick(tl.filter(l=>/결\s*제|최\s*종|총/.test(l)))||pick(tl);
+  let sumNote=false;if(!total){const A=[];L.forEach(l=>{if(/원/.test(l)&&!/할\s*인|적\s*립|배\s*송|쿠\s*폰|정\s*가|판\s*매\s*가/.test(l)){const a=rcAmts(l);if(a.length)A.push(a[0])}});
+    const mx=Math.max(0,...A),rest=A.filter(n=>n!==mx).reduce((x,y)=>x+y,0);
+    if(mx&&rest&&Math.abs(rest-mx)<=mx*.02)total=mx;else{total=rest+(A.includes(mx)?mx:0);sumNote=true}}
+  let date=null;const m=t.match(/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/);const m2=!m&&t.match(/(20\d{2})\s*\.\s*(\d{1,2})\s*\.[\s\S]{0,20}?(\d{1,2})\s*주문/);if(m)date=rcDate(m[0]);else if(m2)date=rcDate(`${m2[1]}.${m2[2]}.${m2[3]}`);else{const k=t.match(/(\d{1,2})\s*[.\/월]\s*(\d{1,2})\s*일?\s*(?:\([^)]*\))?\s*주문/);if(k){const now=new Date();let d=new Date(now.getFullYear(),+k[1]-1,+k[2]);if(d>now)d=new Date(now.getFullYear()-1,+k[1]-1,+k[2]);date=iso(d)}}
+  return{store:shop,date:date||today(),total,pay:"카드",items:rcDictItems(L.filter(l=>!/도착|배송|장바구니|교환|반품|리뷰|문의|구매확정/.test(l))),sumNote}}
+async function rcShots(files){V.rc.busy=true;rcMsg("주문내역을 읽는 중…");renderAll();let stage="준비";
+  try{const w=await ocrWorker(m=>{if(m&&/load|initializ/.test(m.status||""))rcMsg("인식 준비 중… "+Math.round((m.progress||0)*100)+"%")});
+    await w.setParameters({tessedit_pageseg_mode:"3",preserve_interword_spaces:"1"});let all="";
+    for(let i=0;i<files.length;i++){stage="사진 열기";rcMsg(`주문내역 읽는 중… (${i+1}/${files.length})`);const blob=await shrinkTo(files[i],2400);stage="읽기";const r=await w.recognize(blob);all+=((r&&r.data&&r.data.text)||"")+"\n"}
+    const r=parseOnline(all);r.cat=V.rc.cat;V.rc.text=all;V.rc.parsed=Object.assign(V.rc.parsed||{},r);
+    V.rc.msg=!r.items.length?"식재료를 못 찾았어요. 위 글자 칸을 확인하고 직접 넣어주세요":r.sumNote?"상품 금액을 더해서 합계를 넣었어요. 할인·배송비가 있으면 고쳐주세요":"읽은 내용을 확인하고 기록하세요"}
+  catch(e){V.rc.msg=(stage==="사진 열기"?"이 사진 형식을 열 수 없어요":"주문내역을 읽지 못했어요")+` (${String(e&&(e.message||e)).slice(0,60)})`}
+  V.rc.busy=false;renderAll()}
 async function rcPhoto(file){
   if(OCR_BASE)return rcLocalPhoto(file);
   const sm=await rcSample();if(!sm){rcMsg("사진 읽기는 Claude와 연동한 화면에서만 쓸 수 있어요");return}
@@ -1252,8 +1270,9 @@ function rReceipt(){
   const rc=V.rc;if(!rc||!rc.open)return "";const p=rc.parsed;
   return `<div class="overlay" data-act="rc-bg"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rc-t">
   <div class="row spread"><h3 id="rc-t">🧾 영수증으로 입력</h3><button class="x" data-act="rc-close" aria-label="닫기">×</button></div>
-  ${rc.cam?`<div class="exrow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>📷 사진으로 읽기</b> <span class="per">${OCR_BASE?"찍으면 금액·날짜·품목을 채워줘요":"Claude가 읽어줘요"}</span></span><span class="row" style="gap:6px">${rc.busy?`<span class="btn sm pri">읽는 중…</span>`:`<label class="btn sm pri" for="rc-cam" style="cursor:pointer">📷 찍기</label><label class="btn sm" for="rc-file" style="cursor:pointer">🖼️ 앨범에서</label>`}</span><input type="file" id="rc-cam" accept="image/*" capture="environment" hidden><input type="file" id="rc-file" accept="image/*" hidden></div>`:""}
-  <details class="rcpaste" ${rc.cam&&!rc.text?"":"open"}><summary><b>✂️ 영수증 글자 붙여넣기</b> <span class="per">무료 · 폰 글자 인식 사용</span></summary>
+  ${OCR_BASE?`<div class="exrow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>🛒 온라인 주문내역</b> <span class="per">쿠팡·컬리 등 주문내역 화면을 캡처해서 올리면 품목까지 채워줘요 · 여러 장 가능</span></span><span class="row" style="gap:6px">${rc.busy?`<span class="btn sm pri">읽는 중…</span>`:`<label class="btn sm pri" for="rc-shot" style="cursor:pointer">🖼️ 캡처 고르기</label>`}</span><input type="file" id="rc-shot" accept="image/*" multiple hidden></div>`:""}
+  ${rc.cam?`<div class="exrow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${OCR_BASE?"🧾 종이 영수증":"📷 사진으로 읽기"}</b> <span class="per">${OCR_BASE?"금액·날짜를 채워줘요. 품목은 확인해 주세요":"Claude가 읽어줘요"}</span></span><span class="row" style="gap:6px">${rc.busy?`<span class="btn sm pri">읽는 중…</span>`:`<label class="btn sm pri" for="rc-cam" style="cursor:pointer">📷 찍기</label><label class="btn sm" for="rc-file" style="cursor:pointer">🖼️ 앨범에서</label>`}</span><input type="file" id="rc-cam" accept="image/*" capture="environment" hidden><input type="file" id="rc-file" accept="image/*" hidden></div>`:""}
+  <details class="rcpaste" ${(rc.cam&&!rc.text)||(OCR_BASE&&rc.parsed)?"":"open"}><summary><b>✂️ 영수증 글자 붙여넣기</b> <span class="per">무료 · 폰 글자 인식 사용</span></summary>
    <div class="small muted rc-help">아이폰: 카메라·사진에서 영수증을 비추고 오른쪽 아래 <b>텍스트 인식 버튼</b> → 모두 선택 → 복사<br>갤럭시: 사진 앱에서 영수증 사진의 <b>T(텍스트 추출)</b> 버튼 → 모두 선택 → 복사</div>
    <textarea class="field" id="rc-text" placeholder="여기에 붙여넣으세요">${esc(rc.text||"")}</textarea>
    <button class="btn sm" data-act="rc-parse">붙여넣은 글자에서 읽기</button></details>
@@ -1271,7 +1290,7 @@ function rReceipt(){
 async function rcOpen(cat){V.rc={open:true,text:"",parsed:null,msg:"",busy:false,cam:!!OCR_BASE,camSt:OCR_BASE?"ok":"wait",cat:cat||"장보기"};renderAll();if(OCR_BASE)return;const c=await rcCheck();if(V.rc&&V.rc.open){V.rc.cam=c.st==="ok";V.rc.camSt=c.st;V.rc.camWhy=c.why;renderAll()}}
 function rcSync(){const p=V.rc&&V.rc.parsed;if(!p)return;const g=id=>document.getElementById(id);if(g("rc-store"))p.store=g("rc-store").value;if(g("rc-total"))p.total=+g("rc-total").value.replace(/[^\d]/g,"")||0;if(g("rc-date"))p.date=g("rc-date").value;if(g("rc-pay"))p.pay=g("rc-pay").value}
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="rc-text"&&V.rc)V.rc.text=t.value;if(t.id==="rc-total"){const n=t.value.replace(/[^\d]/g,"");t.value=n?(+n).toLocaleString("ko-KR"):""}});
-document.addEventListener("change",e=>{const t=e.target;if((t.id==="rc-file"||t.id==="rc-cam")&&t.files&&t.files[0]){rcSync();rcPhoto(t.files[0]);t.value="";return}if(t.dataset&&t.dataset.rci!=null&&V.rc&&V.rc.parsed){V.rc.parsed.items[+t.dataset.rci].on=t.checked}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="rc-shot"&&t.files&&t.files.length){rcSync();rcShots([...t.files].slice(0,6));t.value="";return}if((t.id==="rc-file"||t.id==="rc-cam")&&t.files&&t.files[0]){rcSync();rcPhoto(t.files[0]);t.value="";return}if(t.dataset&&t.dataset.rci!=null&&V.rc&&V.rc.parsed){V.rc.parsed.items[+t.dataset.rci].on=t.checked}});
 
 
 /* ---------- AI 추천 (Claude 연동 시) ---------- */
