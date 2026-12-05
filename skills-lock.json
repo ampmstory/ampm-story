@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "last30days": {
+      "commit": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
+      "computedHash": "228a6bf1b800b9c07311b50ea46adc0f79a26583b586d86bcf16f6c8d8bf7254",
+      "skillPath": "skills/last30days/SKILL.md",
+      "source": "mvanhorn/last30days-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
