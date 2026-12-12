@@ -595,7 +595,7 @@ $("#cSave").onclick=async()=>{if(!finalCv)await renderFinal();if(!finalCv)return
   catch(e){cMsg.textContent=e&&e.code==="declined"?"저장을 취소했어요.":"저장하지 못했어요. 카드를 길게 눌러 저장해 주세요."}};
 
 // ================= 구매자 인증 =================
-const AUTH_URL="";  // 구글 Apps Script 웹 앱 주소(/exec)를 넣으면 인증이 켜져요
+const AUTH_URL="https://script.google.com/macros/s/AKfycbxaJiECZUUgpesiujco_Ri--IO1trCjPqTia36Lf8w2bfbHHQ7Xh41Whe7dBC3ijRuj/exec";  // 구글 Apps Script 웹 앱 주소(/exec)를 넣으면 인증이 켜져요
 (function(){
   if(!AUTH_URL)return;
   const gate=$("#gate"),gOrder=$("#gOrder"),gErr=$("#gErr"),gBtn=$("#gBtn");
