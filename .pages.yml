@@ -1,11 +1,12 @@
 # Pages CMS 관리자 화면 설정 (https://app.pagescms.org 에서 깃허브 로그인 후 이 저장소 선택)
+# 상품은 이제 구글 시트에서 관리해요. 여기 상품 목록은 시트에서 매일 덮어쓰는 백업이라 수정해도 사라져요.
 media:
   input: images/products
   output: images/products
 
 content:
   - name: products
-    label: 상품 관리
+    label: 상품 백업 (수정은 구글 시트에서)
     type: file
     path: data/products.json
     fields:
