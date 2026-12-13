@@ -126,6 +126,25 @@ function setShown(row, origName, show) {
   return getProducts();
 }
 
+/** 상품 줄을 시트에서 지워요. 사진 파일은 드라이브에 그대로 남겨요(다른 곳에서 쓸 수도 있어서). */
+function deleteProduct(row, origName) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_();
+    const { map } = colMap_(sh);
+    row = Number(row);
+    if (!(row >= 2)) throw new Error('지울 상품을 찾지 못했어요.');
+    const name = String(sh.getRange(row, map.name + 1).getValue()).trim();
+    if (!name || name !== String(origName || '').trim()) throw new Error('그 사이 시트가 바뀌었어요. 목록을 새로 불러와 주세요.');
+    sh.deleteRow(row);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return getProducts();
+}
+
 function imgFolder_() {
   try {
     return DriveApp.getFolderById(IMG_FOLDER_ID);
@@ -173,6 +192,7 @@ textarea{min-height:110px;resize:vertical}
 .item img,.item .ph{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--soft);flex:0 0 auto}
 .item .t{flex:1;min-width:0}.item .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .t small{color:var(--mu)}.off{opacity:.55}
+.btn.del{border-color:var(--bad);color:var(--bad)}.btn.del.sure{background:var(--bad);color:#fff}
 .item .act{display:flex;flex-direction:column;gap:6px}.item .act button{font-size:12.5px;padding:6px 10px}
 .sum{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:14px}
 .sum dt{font-size:12.5px;color:var(--mu);margin-top:8px}.sum dd{margin:0;white-space:pre-wrap;word-break:break-all}
@@ -192,7 +212,7 @@ footer .btn{flex:1}
 <main>
 <section id="s0" class="on">
  <button class="btn pri" id="newBtn" type="button" style="width:100%">＋ 새 상품 올리기</button>
- <p class="hint" style="margin:14px 0 8px">홈페이지에는 최근에 올린 상품이 맨 앞에 보여요. 숨기기는 지우지 않고 홈페이지에서만 내려요.</p>
+ <p class="hint" style="margin:14px 0 8px">홈페이지에는 최근에 올린 상품이 맨 앞에 보여요. 숨기기는 지우지 않고 홈페이지에서만 내려요. 삭제는 시트에서 줄을 지워요(두 번 눌러야 지워져요).</p>
  <div id="list"><p class="hint">불러오는 중…</p></div>
 </section>
 <section id="s1">
@@ -315,7 +335,7 @@ function load(res){
     var s = imgSrc(p.image);
     return '<div class="item' + (p.show ? '' : ' off') + '">' + (s ? '<img alt="" referrerpolicy="no-referrer" src="' + esc(s) + '">' : '<span class="ph"></span>') +
       '<div class="t"><b>' + esc(p.name) + '</b><small>' + esc(p.category) + ' · ' + esc(p.price) + (p.show ? '' : ' · 숨김') + '</small></div>' +
-      '<div class="act"><button class="btn" type="button" data-e="' + i + '">수정</button><button class="btn" type="button" data-h="' + i + '">' + (p.show ? '숨기기' : '보이기') + '</button></div></div>';
+      '<div class="act"><button class="btn" type="button" data-e="' + i + '">수정</button><button class="btn" type="button" data-h="' + i + '">' + (p.show ? '숨기기' : '보이기') + '</button><button class="btn del" type="button" data-d="' + i + '">삭제</button></div></div>';
   }).join('') : '<p class="hint">아직 상품이 없어요.</p>';
 }
 $('list').addEventListener('click', function(e){
@@ -323,6 +343,11 @@ $('list').addEventListener('click', function(e){
   if (b.dataset.e) { var p = ITEMS[+b.dataset.e]; cur = Object.assign(blank(), p, {origName: p.name}); fill(); go(1); }
   if (b.dataset.h) { var q = ITEMS[+b.dataset.h]; b.disabled = true;
     run().withSuccessHandler(function(res){ load(res); toast(q.show ? '홈페이지에서 숨겼어요' : '다시 보이게 했어요'); }).setShown(q.row, q.name, !q.show); }
+  if (b.dataset.d) { var d = ITEMS[+b.dataset.d];
+    if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = '정말 삭제'; toast('한 번 더 누르면 지워져요');
+      setTimeout(function(){ if (b.isConnected && !b.disabled) { b.classList.remove('sure'); b.textContent = '삭제'; } }, 4000); return; }
+    b.disabled = true; b.textContent = '지우는 중…';
+    run().withSuccessHandler(function(res){ load(res); toast('삭제했어요'); }).deleteProduct(d.row, d.name); }
 });
 fill(); go(0);
 run().withSuccessHandler(function(res){ load(res); drawCats(); }).getProducts();
