@@ -234,16 +234,58 @@ const CATEGORIES = [
   {id:"ppt",     name:"PPT 서식",    desc:"업무용 발표 디자인",  color:"#F7EEDD", img:"images/cat-ppt.jpg"},
   {id:"sticker", name:"스티커",      desc:"다꾸용 디지털 스티커", color:"#E3DCF5", img:"images/cat-sticker.jpg"}
 ];
-/* 상품은 data/products.json (관리자 화면에서 입력), 블로그 글은 data/posts.json (매일 자동 갱신) */
+/* 상품은 구글 시트 '상품' 탭에서 읽어요. 시트를 못 읽으면 data/products.json(백업)을 보여 줘요.
+   블로그 글은 data/posts.json (매일 자동 갱신) */
+const SHEET_ID = "1CppU3KpHWrqLSe0a4dD1V7XUI7ZFDgv2O-E2IZDUQ98";
+const SHEET_CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=0&single=true&output=csv`;
 const BLOG = "https://blog.naver.com/ampmstory365";
 let PRODUCTS = [];
 let POSTS = [];
-const link = u => (u && u.trim() && u.trim() !== "#") ? u.trim() : "";
+const link = u => { const t = String(u ?? "").trim(); return /^https?:\/\//i.test(t) ? t : ""; };
+/* 구글 드라이브 공유 링크 → 바로 보이는 이미지 주소 */
+const driveId = u => { const t = String(u ?? ""); if (!/(drive|docs)\.google\.com/.test(t)) return ""; const m = t.match(/\/d\/([\w-]{20,})/) || t.match(/[?&]id=([\w-]{20,})/); return m ? m[1] : ""; };
+const img = u => { const t = String(u ?? "").trim(); const id = driveId(t); if (id) return `https://lh3.googleusercontent.com/d/${id}=w1000`; return (/^https?:\/\//i.test(t) || /^[\w./ ()가-힣_-]+\.(jpe?g|png|webp|gif)$/i.test(t)) ? t : ""; };
 const won = v => { const t = String(v ?? "").trim(); return /^[\d,]+$/.test(t) ? Number(t.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : t; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadJSON(path){
   try { const r = await fetch(path, {cache:"no-store"}); if (!r.ok) throw 0; return await r.json(); }
   catch { return {items:[]}; }
+}
+/* CSV 읽기 (따옴표 안 줄바꿈·쉼표 처리) */
+function parseCSV(text){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r"){ if (c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+const COLS = {"표시":"show","상품명":"name","카테고리":"category","가격":"price","소개글":"desc","썸네일 이미지":"image","스마트스토어 링크":"smartstore","크몽 링크":"kmong","예시 상품":"example"};
+const yes = v => /^(true|y|yes|o|1|예|표시)$/i.test(String(v ?? "").trim());
+const catId = v => { const t = String(v ?? "").trim(); const c = CATEGORIES.find(c => c.id === t || c.name === t || c.name.replace(/\s/g,"") === t.replace(/\s/g,"")); return c ? c.id : t; };
+async function loadSheet(){
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 7000);
+  try {
+    const r = await fetch(SHEET_CSV, {signal: ctl.signal});
+    if (!r.ok) throw 0;
+    const text = await r.text();
+    if (/^\s*<(!doctype|html)/i.test(text)) throw 0; /* 아직 게시 안 됨 */
+    const [head = [], ...rows] = parseCSV(text);
+    const keys = head.map(h => COLS[h.trim()] || "");
+    if (!keys.includes("name")) throw 0;
+    const items = rows.map(cells => {
+      const p = {}; keys.forEach((k, i) => { if (k) p[k] = (cells[i] ?? "").trim(); });
+      return p;
+    }).filter(p => p.name && (p.show === undefined || p.show === "" || yes(p.show)))
+      .map(p => ({...p, category: catId(p.category), example: yes(p.example)}));
+    return items.length ? {items} : null;
+  } catch { return null; }
+  finally { clearTimeout(timer); }
 }
 
 let current = "all";
@@ -273,7 +315,7 @@ function renderGrid(){
     return;
   }
   grid.innerHTML = list.map(p => `<article class="card">
-    ${p.image ? `<img class="thumb" src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : '<div class="ph">상품 썸네일<br>1000×1000</div>'}
+    ${img(p.image) ? `<img class="thumb" src="${esc(img(p.image))}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'상품 썸네일'}))">` : '<div class="ph">상품 썸네일<br>1000×1000</div>'}
     <div class="body">
       ${p.example ? '<span class="ex">예시 상품</span>' : ''}
       <span class="cat-name">${catName(p.category)}</span>
@@ -313,8 +355,8 @@ document.getElementById("copy").addEventListener("click", async e => {
   setTimeout(() => e.target.textContent = "복사", 1500);
 });
 select("all", false); renderPosts();
-Promise.all([loadJSON("data/products.json"), loadJSON("data/posts.json")]).then(([p, b]) => {
-  PRODUCTS = Array.isArray(p.items) ? [...p.items].reverse() : []; /* 관리자 목록 맨 아래(최신 등록)가 사이트 맨 앞 */
+Promise.all([loadSheet().then(s => s || loadJSON("data/products.json")), loadJSON("data/posts.json")]).then(([p, b]) => {
+  PRODUCTS = Array.isArray(p.items) ? [...p.items].reverse() : []; /* 시트 맨 아래(최신 등록)가 사이트 맨 앞 */
   POSTS = Array.isArray(b.items) ? b.items : [];
   select(current, false); renderPosts();
 });
