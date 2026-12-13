@@ -95,7 +95,12 @@ function saveProduct(p) {
     if (row) {
       sh.getRange(row, 1, 1, width).setValues([arr]);
     } else {
-      row = Math.max(sh.getLastRow(), 1) + 1;
+      // 체크박스 때문에 빈 줄도 '값 있음'으로 잡혀서, 상품명이 있는 마지막 줄 다음에 넣어요.
+      const names = sh.getRange(1, map.name + 1, sh.getMaxRows(), 1).getValues();
+      let last = 1;
+      names.forEach((r, i) => { if (String(r[0]).trim()) last = i + 1; });
+      row = last + 1;
+      if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
       sh.getRange(row, 1, 1, width).setValues([arr]);
     }
     SpreadsheetApp.flush();
