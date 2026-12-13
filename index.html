@@ -237,7 +237,9 @@ const CATEGORIES = [
 /* 상품은 구글 시트 '상품' 탭에서 읽어요. 시트를 못 읽으면 data/products.json(백업)을 보여 줘요.
    블로그 글은 data/posts.json (매일 자동 갱신) */
 const SHEET_ID = "1CppU3KpHWrqLSe0a4dD1V7XUI7ZFDgv2O-E2IZDUQ98";
-const SHEET_CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=0&single=true&output=csv`;
+/* '웹에 게시' 창에 나오는 2PACX- 주소를 써야 열려요 (시트 id 주소로는 안 열림) */
+const SHEET_PUB = "2PACX-1vREk0WJo4vUyPInZ2kKP4FY8B3BhKrqhT9q93w1DgImhDvES3j7gRDgf8IgWXB4P8juVBAbmsL-x1Mt";
+const SHEET_CSV = `https://docs.google.com/spreadsheets/d/e/${SHEET_PUB}/pub?gid=0&single=true&output=csv`;
 const BLOG = "https://blog.naver.com/ampmstory365";
 let PRODUCTS = [];
 let POSTS = [];
