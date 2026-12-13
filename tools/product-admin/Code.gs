@@ -2,6 +2,8 @@
  * AMPM STORY 상품 입력 웹앱 (구글 Apps Script)
  * 시트 「AMPM STORY 홈페이지 상품 목록」의 '상품' 탭에 상품을 추가·수정해요.
  *
+ * 사진: 드라이브 ampmstorysite › 상품 이미지 폴더에 저장 (올리는 사람은 이 폴더 편집 권한 필요)
+ *
  * 배포: 배포 → 새 배포 → 유형 '웹 앱'
  *   - 다음 사용자 인증 정보로 실행: 웹 앱에 액세스하는 사용자
  *   - 액세스 권한이 있는 사용자: Google 계정이 있는 모든 사용자
@@ -12,7 +14,8 @@ const TAB = '상품';
 const CATS = ['플래너', '쓰기 노트', '캔바 템플릿', 'PPT 서식', '스티커'];
 const FIELDS = { show: '표시', name: '상품명', category: '카테고리', price: '가격', desc: '소개글',
   image: '썸네일 이미지', smartstore: '스마트스토어 링크', kmong: '크몽 링크', example: '예시 상품' };
-const IMG_FOLDER_NAME = 'AMPM 홈페이지 상품 이미지';
+// 사진은 드라이브 ampmstorysite 폴더 안 '상품 이미지' 폴더에 모여요(누가 올려도 같은 곳).
+const IMG_FOLDER_ID = '1b4cIDWKyANEqNj50n_eWvPIUHnWepmpR';
 
 function doGet() {
   return HtmlService.createHtmlOutput(PAGE_HTML)
@@ -119,13 +122,11 @@ function setShown(row, origName, show) {
 }
 
 function imgFolder_() {
-  const props = PropertiesService.getUserProperties();
-  const id = props.getProperty('IMG_FOLDER');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (e) { /* 새로 찾기 */ } }
-  const it = DriveApp.getFoldersByName(IMG_FOLDER_NAME);
-  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(IMG_FOLDER_NAME);
-  props.setProperty('IMG_FOLDER', folder.getId());
-  return folder;
+  try {
+    return DriveApp.getFolderById(IMG_FOLDER_ID);
+  } catch (e) {
+    throw new Error("ampmstorysite 폴더의 '상품 이미지' 폴더에 사진을 넣을 권한이 없어요. 폴더 편집 권한을 받아 주세요.");
+  }
 }
 
 /** 사진을 드라이브 폴더에 올리고, 홈페이지에서 보이도록 '링크가 있는 모든 사용자 보기'로 공유해요. */
@@ -197,7 +198,7 @@ footer .btn{flex:1}
 </section>
 <section id="s2">
  <label for="f-desc">소개글 (1~3줄)</label><textarea id="f-desc"></textarea>
- <label>썸네일 사진<div class="hint">정사각형 권장. 올리면 홈페이지에서 보이도록 링크 공유로 저장돼요.</div></label>
+ <label>썸네일 사진<div class="hint">정사각형 권장. 드라이브 ampmstorysite › 상품 이미지 폴더에 저장되고, 홈페이지에서 보이도록 링크 공유돼요.</div></label>
  <input id="f-file" type="file" accept="image/jpeg,image/png,image/webp">
  <div class="thumb" id="thumb">사진 없음</div>
  <label for="f-image">또는 이미지 링크 붙여 넣기<div class="hint">구글 드라이브 공유 링크(링크가 있는 모든 사용자 보기)</div></label>
