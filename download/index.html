@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>구매상품 다운로드 · AMPM STORY</title>
+<meta name="description" content="AMPM STORY 스마트스토어 주문번호로 구매하신 디지털 서식을 다시 받으세요.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FCFAFE;--surface:#FFFFFF;--tint:#F3EEFA;--line:#E6DFF0;--ink:#2A2438;--muted:#6E6680;--accent:#7A64B0;--accent-ink:#FFFFFF;--accent-soft:#EDE6F8;
+  --serif:"IBM Plex Sans KR","Noto Sans KR",sans-serif;--sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17141E;--surface:#201C2A;--tint:#26212F;--line:#363044;--ink:#F1ECFA;--muted:#ABA2BD;--accent:#B3A0E6;--accent-ink:#1B1626;--accent-soft:#2E2740;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink);text-decoration:none}
+.logo b{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.08em}
+.logo span{font-size:10px;letter-spacing:.42em;color:var(--accent);margin-top:4px;padding-left:.42em}
+p{color:var(--muted);font-size:14px;margin:0}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--sans)}
+.home{font-size:13px;color:var(--accent)}
+</style>
+</head>
+<body data-order-dl-open>
+  <a class="logo" href="/" aria-label="AMPM STORY 홈"><b>AMPM</b><span>STORY</span></a>
+  <p>주문번호로 구매하신 파일을 다시 받을 수 있어요.</p>
+  <button type="button" class="btn" data-order-dl>주문번호로 다운로드</button>
+  <a class="home" href="/">홈페이지 둘러보기 →</a>
+  <script src="/assets/js/order-download.js" defer></script>
+</body>
+</html>

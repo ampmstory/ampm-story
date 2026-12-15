@@ -57,6 +57,10 @@ nav{display:flex;gap:26px;font-size:14px;margin-left:auto}
 .shop-btn:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 88%,#000)}
 .shop-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shop-btn svg{flex:none}
+.dl-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;font-family:var(--sans);transition:transform .15s,background .15s}
+.dl-btn:hover{transform:translateY(-1px);background:var(--accent-soft)}
+.dl-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dl-btn svg{flex:none}
 nav a{color:var(--muted);padding-block:4px;border-bottom:2px solid transparent}
 nav a:hover{color:var(--accent);border-color:var(--accent)}
 
@@ -152,7 +156,9 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 }
 @media (max-width:560px){
   header .wrap{padding-block:10px 0;gap:10px}
-  .shop-btn{order:2;margin-left:auto;padding:8px 14px;font-size:13px}
+  .dl-btn{order:2;margin-left:auto;padding:7px 12px;font-size:13px}
+  .dl-btn .long{display:none}
+  .shop-btn{order:2;padding:8px 14px;font-size:13px}
   .shop-btn .long,.shop-btn .arrow{display:none}
   nav{order:3;width:100%;margin-left:0;justify-content:space-around;gap:8px;font-size:13px;border-top:1px solid var(--line);padding-block:6px}
   .feats ul{grid-template-columns:1fr}
@@ -168,6 +174,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 <header><div class="wrap">
   <a href="#top" class="logo" aria-label="AMPM STORY 홈"><b>AMPM</b><span>STORY</span></a>
   <nav aria-label="주요 메뉴"><a href="#shop">디자인 서식</a><a href="#blog">블로그</a><a href="#contact">문의</a></nav>
+  <button type="button" class="dl-btn" data-order-dl aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg><span><span class="long">구매상품 </span>다운로드</span></button>
   <a class="shop-btn" href="https://cshop.naver.com/ampmmarket" target="_blank" rel="noopener" aria-label="네이버 크리에이터샵 둘러보기 (새 창)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.5a3 3 0 016 0V10"/></svg><span>크리에이터샵<span class="long"> 둘러보기</span></span><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></header>
 
@@ -363,5 +370,6 @@ Promise.all([loadSheet().then(s => s || loadJSON("data/products.json")), loadJSO
   select(current, false); renderPosts();
 });
 </script>
+<script src="assets/js/order-download.js" defer></script>
 </body>
 </html>
