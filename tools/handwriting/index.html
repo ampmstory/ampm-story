@@ -233,8 +233,8 @@ nav button[data-t=c2].on{background:#C99A2E}nav button[data-t=c3].on{background:
 <div class="ov" id="gate" hidden><div class="ovbox">
   <div class="k">AMPM STORY · 예쁜 손글씨 따라쓰기 구매자 전용</div>
   <h1>내 문장 따라쓰기 생성기</h1>
-  <p class="hint" style="font-size:14px;margin:0">처음 한 번만 <b>스마트스토어 주문번호</b>를 넣어 주세요.<br>네이버 쇼핑 › 주문내역 › 주문 상세에서 숫자로 된 주문번호를 확인할 수 있어요.</p>
-  <input type="text" id="gOrder" inputmode="numeric" autocomplete="off" placeholder="주문번호 (숫자만)">
+  <p class="hint" style="font-size:14px;margin:0">처음 한 번만 <b>스마트스토어 주문번호</b>를 넣어 주세요.<br>네이버 쇼핑 › 주문내역 › 주문 상세에 있는 <b>주문번호</b>나 <b>상품주문번호</b> 중 아무거나 넣으면 돼요.</p>
+  <input type="text" id="gOrder" inputmode="numeric" autocomplete="off" placeholder="주문번호 또는 상품주문번호 (숫자만)">
   <div class="err" id="gErr"></div>
   <button class="btn" id="gBtn">인증하고 시작하기</button>
   <p class="hint">한 주문번호로 기기 2대(예: 아이패드 + 휴대폰)까지 쓸 수 있어요. 기기를 바꾸셨다면 스마트스토어 톡톡으로 주문번호와 함께 알려 주세요.</p>
@@ -602,7 +602,7 @@ const AUTH_URL="https://script.google.com/macros/s/AKfycbxLvkSFwUE6cKztgdFbwIRuZ
   let dev="";try{dev=localStorage.getItem("hw-dev")||"";if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("hw-dev",dev)}}catch(e){dev="nostore-"+Math.random().toString(36).slice(2)}
   const ua=navigator.userAgent,info=/iPad|Macintosh.*Mobile|Macintosh/.test(ua)&&navigator.maxTouchPoints>1?"iPad":/iPhone/.test(ua)?"iPhone":/Android/.test(ua)?(/Mobile/.test(ua)?"Android 폰":"Android 태블릿"):/Windows/.test(ua)?"Windows PC":/Mac/.test(ua)?"Mac":"기타";
   const MSG={bad:"주문번호를 다시 확인해 주세요. 숫자로 된 주문번호 전체를 넣어 주세요.",
-    notfound:"등록된 주문번호를 찾지 못했어요. 주문 직후라면 확인까지 시간이 조금 걸릴 수 있어요. 급하시면 스마트스토어 톡톡으로 문의해 주세요.",
+    notfound:"등록된 번호를 찾지 못했어요. 주문번호와 상품주문번호 중 다른 번호로도 한 번 넣어 보세요. 주문 직후라면 확인까지 시간이 조금 걸릴 수 있어요. 급하시면 스마트스토어 톡톡으로 문의해 주세요.",
     limit:"이 주문번호는 이미 기기 2대에서 쓰고 있어요. 기기를 바꾸셨다면 스마트스토어 톡톡으로 주문번호와 함께 알려 주세요.",
     blocked:"사용이 중지된 주문번호예요. 스마트스토어 톡톡으로 문의해 주세요.",
     error:"잠깐 연결이 원활하지 않아요. 잠시 후 다시 눌러 주세요."};

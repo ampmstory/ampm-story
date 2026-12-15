@@ -10,7 +10,7 @@
   var MAIL = "ampmstory@naver.com"; // 문의 메일
   var MSG = {
     bad: "주문번호를 다시 확인해 주세요. 숫자 8자리 이상이에요.",
-    notfound: "아직 등록되지 않은 주문번호예요. 주문 직후라면 잠시 뒤에 다시 시도해 주세요.",
+    notfound: "등록된 번호를 찾지 못했어요. 주문번호와 상품주문번호 중 다른 번호로도 넣어 보세요. 주문 직후라면 잠시 뒤에 다시 시도해 주세요.",
     blocked: "취소되었거나 이용이 멈춘 주문이에요. 스마트스토어 문의나 메일로 알려 주세요.",
     nolink: "다운로드 준비 중인 상품이에요. 스마트스토어 문의나 메일로 알려 주시면 바로 보내 드릴게요.",
     error: "연결이 원활하지 않아요. 잠시 뒤에 다시 시도해 주세요.",
@@ -54,12 +54,12 @@
     '<button type="button" class="odl-x" aria-label="닫기">×</button>' +
     '<div class="odl-eye">My download</div>' +
     '<h2 id="odlTitle">구매상품 다운로드</h2>' +
-    '<p>스마트스토어 주문번호를 넣으면 구매하신 파일을 다시 받을 수 있어요.</p>' +
-    '<form novalidate><input type="text" inputmode="numeric" autocomplete="off" placeholder="주문번호 (숫자만)" aria-label="주문번호">' +
+    '<p>스마트스토어 <b>주문번호</b>나 <b>상품주문번호</b> 중 아무거나 넣으면 구매하신 파일을 다시 받을 수 있어요.</p>' +
+    '<form novalidate><input type="text" inputmode="numeric" autocomplete="off" placeholder="주문번호 또는 상품주문번호" aria-label="주문번호">' +
     '<button type="submit">조회</button></form>' +
     '<div class="odl-msg" role="status" aria-live="polite"></div>' +
     '<ul class="odl-list"></ul>' +
-    '<div class="odl-help">주문번호는 네이버 앱 › 쇼핑 › 주문내역 › 주문 상세에서 볼 수 있어요.<br>파일이 열리지 않으면 PC나 태블릿 브라우저에서 다시 시도해 주세요.</div>' +
+    '<div class="odl-help">두 번호 모두 네이버 앱 › 쇼핑 › 주문내역 › 주문 상세에서 볼 수 있어요.<br>파일이 열리지 않으면 PC나 태블릿 브라우저에서 다시 시도해 주세요.</div>' +
     '</div>';
   document.body.appendChild(back);
 
