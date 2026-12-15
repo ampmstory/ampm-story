@@ -93,10 +93,21 @@
   }
   function say(text, err) { msg.textContent = text; msg.className = "odl-msg" + (err ? " err" : ""); }
   function isHttps(u) { return typeof u === "string" && /^https:\/\/\S+$/.test(u); }
+  // 카카오톡·네이버·인스타 앱 안 브라우저는 새 창 열기를 막는 경우가 많아 같은 창으로 열어요
+  var IN_APP = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
   function link(href, text, main) {
     var a = document.createElement("a");
-    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text;
+    a.href = href; a.textContent = text; a.rel = "noopener";
+    if (!IN_APP) a.target = "_blank";
     if (main) a.className = "main";
+    a.addEventListener("click", function (e) {
+      if (IN_APP) return; // 기본 동작(같은 창 이동)
+      e.preventDefault();
+      var w = null;
+      try { w = window.open(href, "_blank"); } catch (err) {}
+      if (w) { try { w.opener = null; } catch (err) {} }
+      else location.href = href; // 새 창이 막히면 같은 창으로
+    });
     return a;
   }
 
@@ -106,7 +117,7 @@
       var li = document.createElement("li"); li.className = "odl-item";
       var name = document.createElement("strong"); name.textContent = it.name || "구매 상품";
       var links = document.createElement("div"); links.className = "odl-links";
-      if (isHttps(it.url)) links.appendChild(link(it.url, "파일 받기 ↗", true));
+      if (isHttps(it.url)) links.appendChild(link(it.url, "파일 받기", true));
       (it.extras || []).forEach(function (x) { if (isHttps(x.url)) links.appendChild(link(x.url, x.label || "추가 자료", false)); });
       if (!links.children.length) { var s = document.createElement("span"); s.textContent = MSG.nolink; s.style.fontSize = "12px"; links.appendChild(s); }
       li.appendChild(name); li.appendChild(links); list.appendChild(li);
