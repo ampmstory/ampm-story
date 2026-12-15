@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-14T10:00:00.351Z",
+  "updated": "2026-12-15T16:02:30.295Z",
   "items": [
+    {
+      "title": "[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책",
+      "link": "https://blog.naver.com/ampmstory365/224516111879",
+      "date": "2026.12.14",
+      "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTRfMjY5/MDAxNzk3MjQ4OTk4MTMx.YVPbc9eJz5VT0M3vBL0xHD1ZazNzenQvBeZUdik-4tkg.Z_ET-NUGXD2xr7NriO6BhYXvgQzeN9tMYRluWqhPP1Qg.PNG/image.png?type=s3"
+    },
     {
       "title": "모두의 AI 12월 15일 출시 예정, 전화·카톡·TV로 어떻게 쓸까?",
       "link": "https://blog.naver.com/ampmstory365/224515371515",
@@ -12,12 +18,6 @@
       "link": "https://blog.naver.com/ampmstory365/224513802629",
       "date": "2026.12.12",
       "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTJfMTUy/MDAxNzk3MDc1NDI0MTc2.DPL1k9bG5m_37XR0GUQAOMBLsPKg4fT6NW2jaYyw6_4g.qtFBk85JlQnGVS_GNdVbNF2bmO0JeoXYxHougu3W5lIg.JPEG/00_%B4%EB%C7%A5%BD%E6%B3%D7%C0%CF_1000.jpg?type=s3"
-    },
-    {
-      "title": "클로드 듀엣 출시, 기존 클로드 앱과 뭐가 다를까?｜Pro 사용자가 직접 설치해 봤어요",
-      "link": "https://blog.naver.com/ampmstory365/224513415759",
-      "date": "2026.12.12",
-      "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTJfMzQg/MDAxNzk3MDQ1NzYzODg0._Bgj47f6PYUHUZmg4OHZJzbPTbFITx1W7rak8Atsrnsg.-J7O0n-ML5fPRtruC1ZvhnSfbok1KXY5YXf_dQr5jzog.PNG/11_%C5%AC%B7%CE%B5%E5%B5%E0%BF%A7_01_%C1%A6%B8%F1%C7%FC.png?type=s3"
     }
   ]
 }
