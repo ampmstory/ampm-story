@@ -5,7 +5,7 @@
  */
 (function () {
   // ▼ 발송 관리 시트 Apps Script 웹앱 주소(/exec). 비어 있으면 "준비 중" 안내가 나와요.
-  var ORDER_API = "";
+  var ORDER_API = "https://script.google.com/macros/s/AKfycbxLvkSFwUE6cKztgdFbwIRuZ4ZLbHdcIN-RAZhVtjbKnRki-x98yMlwe5w_M8MScmJ-4w/exec";
 
   var MAIL = "ampmstory@naver.com"; // 문의 메일
   var MSG = {
