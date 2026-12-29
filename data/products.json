@@ -5,47 +5,99 @@
       "category": "planner",
       "price": "6000",
       "desc": "✔ 월간·주간·데일리 계획을 한 파일에서 관리하고 싶은 분\n✔ 굿노트에서 사용할 투명 PNG 스티커가 필요한 분",
-      "image": "images/products/planner-365-seasons.jpg",
+      "image": "https://drive.google.com/file/d/1jq1-oJnDzj8R3vageJsmoJXw9LITjIoJ/view",
       "smartstore": "https://naver.me/F2Lk3d5T",
       "kmong": "https://kmong.com/gig/805138",
-      "example": false
+      "example": false,
+      "sale": ""
     },
     {
       "name": "굿노트 회의록 미팅노트 통화기록 업무노트 말랑사원 디지털파일",
       "category": "planner",
-      "price": "6,900원",
+      "price": "6900",
       "desc": "회의는 끝났는데, 무슨 얘기 했더라?\n중요한 대화부터 다음 할 일까지, \n적고 바로 찾는 미팅노트.",
-      "image": "images/products/malang.jpg",
+      "image": "https://drive.google.com/file/d/1JrEINsL03AiUXojVJaOPNqhFGHUKSPi2/view",
       "smartstore": "https://naver.me/xeFRtxJm",
-      "example": true
+      "kmong": "",
+      "example": true,
+      "sale": "3900"
     },
     {
       "name": "2027 일정리 디지털 업무플래너 굿노트 하이퍼링크 PDF 날짜형 플래너",
       "category": "planner",
-      "price": "7,000원",
+      "price": "14000",
       "desc": "끝낸 줄 알았던 일, 또 놓치고 있나요?\n오늘 할 일부터 긴 프로젝트까지, \n끝까지 챙기는 업무플래너.",
       "image": "https://drive.google.com/file/d/1AbcCxE9ORtqgtXDCg5c72OKxGYmBR0OE/view",
       "smartstore": "https://m.smartstore.naver.com/ampmstory/products/13753495992",
-      "kmong": "#",
-      "example": true
+      "kmong": "",
+      "example": true,
+      "sale": "5900"
     },
     {
       "name": "퀵노트 BASIC 굿노트 메모 정리 템플릿",
       "category": "planner",
-      "price": "6,900원",
+      "price": "6900",
       "desc": "메모 찾느라, 할 일까지 잊고 있나요?\n흩어진 메모를 한곳에, 다음 할 일까지 또렷하게.",
-      "image": "images/products/AMPM_QuickNote_Product_1000x1000.png",
+      "image": "https://drive.google.com/file/d/1-MWqOJfRbd1SxQxRmNOlB7k-8y8TrwQZ/view",
       "smartstore": "https://smartstore.naver.com/ampmstory/products/13803678150",
-      "example": true
+      "kmong": "",
+      "example": true,
+      "sale": "2900"
     },
     {
       "name": "14일 완성 일본어 쓰기 플래너 히라가나 가타카나 쓰기노트 굿노트 삼성노트 속지 PDF",
       "category": "writing",
       "price": "6900",
       "desc": "14일 완성 일본어 쓰기 플래너 · 히라가나 가타카나 쓰기노트 · 굿노트 · 삼성노트용 PDF 88쪽 · 다운로드 링크 발송 상품",
-      "image": "images/products/img01_cover.jpg",
+      "image": "https://drive.google.com/file/d/1UfKDafuOq_d1LFYqhTPvQiOUQLh65p7J/view",
       "smartstore": "https://smartstore.naver.com/ampmstory/products/13832062526",
-      "example": false
+      "kmong": "",
+      "example": false,
+      "sale": ""
+    },
+    {
+      "name": "굿노트 만년형 디지털 다이어리 아이패드 가로형 PDF 주간 플래너 5종 베이직 다이어리",
+      "category": "planner",
+      "price": "7000",
+      "desc": "기록하는 방식은 모두 다르니까.\n나의 기록 습관에 맞춰 선택하는 5가지 위클리 다이어리.\n언제 시작해도 좋은, 나만의 기록을 위한 베이직 다이어리.",
+      "image": "https://drive.google.com/file/d/1UB5ctS5RBC9yZNsf842NLECTKOSUdoGC/view",
+      "smartstore": "https://smartstore.naver.com/ampmstory/products/13940697020",
+      "kmong": "",
+      "example": false,
+      "sale": "4000"
+    },
+    {
+      "name": "예쁜 손글씨 따라쓰기 필사노트 악필교정 굿노트 삼성노트 속지 PDF 손편지 카드",
+      "category": "writing",
+      "price": "7900",
+      "desc": "카드나 편지를 쓸 때마다 글씨가 신경 쓰이는 분\n태블릿으로 필사·다이어리를 즐기는 분\n손글씨 카드를 보내고 싶은데 쓸 말이 안 떠오르는 분",
+      "image": "https://drive.google.com/file/d/1SimWXU6SPO--EwrN2yX1X-qoyddTdi6d/view",
+      "smartstore": "https://smartstore.naver.com/ampmstory/products/13944996974",
+      "kmong": "",
+      "example": false,
+      "sale": ""
+    },
+    {
+      "name": "14일 완성 중국어 쓰기 플래너 간체자 한자 쓰기노트 HSK 굿노트 삼성노트 속지 PDF",
+      "category": "planner",
+      "price": "6900",
+      "desc": "중국어,한자 쓰기부터 제대로 시작하고 싶다면!!!\n한국인에게 맞춘 중국어 첫걸음\n한국 한자를 아는 만큼 더 빨리 외워져요",
+      "image": "https://drive.google.com/file/d/162t0p5ceKgvkiwOhDyHSQgV3aWmJTW0Y/view",
+      "smartstore": "https://smartstore.naver.com/ampmstory/products/13843577847",
+      "kmong": "",
+      "example": false,
+      "sale": ""
+    },
+    {
+      "name": "초등 저학년 한자 공부 노트 교과서 낱말 50자 PDF 굿노트 인쇄 가능",
+      "category": "writing",
+      "price": "4900",
+      "desc": "교과서 속 낱말 한자로 뜻이 보여요.\n한 글자를 알면, 수업에서 만난 낱말의 뜻이 보여요\n하루 한 글자씩, 혼자서도 차근차근",
+      "image": "https://drive.google.com/file/d/1lZwkXKl8-cokTSJ5drOi1vJ8V94xVjf7/view",
+      "smartstore": "https://smartstore.naver.com/ampmstory/products/13929912089#ZOOM",
+      "kmong": "",
+      "example": false,
+      "sale": "1900"
     }
   ]
 }
