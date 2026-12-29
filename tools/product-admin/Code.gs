@@ -12,7 +12,7 @@
 const SHEET_ID = '1CppU3KpHWrqLSe0a4dD1V7XUI7ZFDgv2O-E2IZDUQ98';
 const TAB = '상품';
 const CATS = ['플래너', '쓰기 노트', '캔바 템플릿', 'PPT 서식', '스티커'];
-const FIELDS = { show: '표시', name: '상품명', category: '카테고리', price: '가격', desc: '소개글',
+const FIELDS = { show: '표시', name: '상품명', category: '카테고리', price: '가격', sale: '할인가', desc: '소개글',
   image: '썸네일 이미지', smartstore: '스마트스토어 링크', kmong: '크몽 링크', example: '예시 상품' };
 // 사진은 드라이브 ampmstorysite 폴더 안 '상품 이미지' 폴더에 모여요(누가 올려도 같은 곳).
 const IMG_FOLDER_ID = '1b4cIDWKyANEqNj50n_eWvPIUHnWepmpR';
@@ -50,7 +50,7 @@ function getProducts() {
     Object.keys(FIELDS).forEach(k => { p[k] = map[k] >= 0 ? r[map[k]] : ''; });
     p.show = map.show < 0 || r[map.show] === '' ? true : isYes_(r[map.show]);
     p.example = isYes_(p.example);
-    ['name', 'category', 'price', 'desc', 'image', 'smartstore', 'kmong'].forEach(k => { p[k] = String(p[k] == null ? '' : p[k]); });
+    ['name', 'category', 'price', 'sale', 'desc', 'image', 'smartstore', 'kmong'].forEach(k => { p[k] = String(p[k] == null ? '' : p[k]); });
     return p;
   }).filter(p => p.name.trim());
   return { cats: CATS, items };
@@ -59,11 +59,13 @@ function getProducts() {
 function clean_(p) {
   const s = v => String(v == null ? '' : v).trim();
   const out = {
-    name: s(p.name), category: s(p.category), price: s(p.price), desc: s(p.desc).replace(/\r\n/g, '\n'),
+    name: s(p.name), category: s(p.category), price: s(p.price), sale: s(p.sale), desc: s(p.desc).replace(/\r\n/g, '\n'),
     image: s(p.image), smartstore: s(p.smartstore), kmong: s(p.kmong),
     show: p.show !== false, example: p.example === true
   };
   if (!out.name) throw new Error('상품명을 적어 주세요.');
+  const n = v => { const t = v.replace(/[\s,원]/g, ''); return /^\d+$/.test(t) ? Number(t) : 0; };
+  if (out.sale && !(n(out.sale) > 0 && n(out.sale) < n(out.price))) throw new Error('할인가는 가격보다 낮은 숫자로 적어 주세요. 할인이 없으면 비워 두세요.');
   if (CATS.indexOf(out.category) < 0) throw new Error('카테고리를 골라 주세요.');
   ['smartstore', 'kmong'].forEach(k => {
     if (out[k] && !/^https?:\/\//i.test(out[k])) throw new Error('링크는 https:// 로 시작해야 해요.');
@@ -219,7 +221,8 @@ footer .btn{flex:1}
  <p class="hint" id="mode"></p>
  <label for="f-name">상품명</label><input id="f-name" type="text" autocomplete="off">
  <label>카테고리</label><div class="cats" id="cats"></div>
- <label for="f-price">가격<div class="hint">6900 처럼 숫자만 적으면 '6,900원'으로 보여요</div></label><input id="f-price" type="text" inputmode="numeric">
+ <label for="f-price">가격 (기존가)<div class="hint">6900 처럼 숫자만 적으면 '6,900원'으로 보여요</div></label><input id="f-price" type="text" inputmode="numeric">
+ <label for="f-sale">할인가 (할인 없으면 비워 두기)<div class="hint">적으면 기존가에 줄이 그어지고 할인율과 함께 보여요</div></label><input id="f-sale" type="text" inputmode="numeric">
 </section>
 <section id="s2">
  <label for="f-desc">소개글 (1~3줄)</label><textarea id="f-desc"></textarea>
@@ -246,7 +249,7 @@ footer .btn{flex:1}
 <script>
 var SITE = 'https://ampmstory.com/';
 var CATS = [], ITEMS = [], cur = blank(), tab = 0;
-function blank(){ return {row:0, origName:'', name:'', category:'', price:'', desc:'', image:'', smartstore:'', kmong:'', show:true, example:false}; }
+function blank(){ return {row:0, origName:'', name:'', category:'', price:'', sale:'', desc:'', image:'', smartstore:'', kmong:'', show:true, example:false}; }
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function driveId(u){ u = String(u || ''); if (!/(drive|docs)\\.google\\.com/.test(u)) return ''; var m = u.match(/\\/d\\/([\\w-]{20,})/) || u.match(/[?&]id=([\\w-]{20,})/); return m ? m[1] : ''; }
@@ -271,14 +274,14 @@ $('next').onclick = function(){ collect(); go(Math.min(4, tab + 1)); };
 
 function fill(){
   $('mode').textContent = cur.row ? '수정 중: ' + cur.origName : '새 상품';
-  $('f-name').value = cur.name; $('f-price').value = cur.price; $('f-desc').value = cur.desc;
+  $('f-name').value = cur.name; $('f-price').value = cur.price; $('f-sale').value = cur.sale; $('f-desc').value = cur.desc;
   $('f-image').value = cur.image; $('f-ss').value = cur.smartstore; $('f-km').value = cur.kmong;
   $('f-show').checked = cur.show; $('f-ex').checked = cur.example; $('f-file').value = '';
   drawCats(); drawThumb();
 }
 function collect(){
   if (tab === 0) return;
-  cur.name = $('f-name').value; cur.price = $('f-price').value; cur.desc = $('f-desc').value;
+  cur.name = $('f-name').value; cur.price = $('f-price').value; cur.sale = $('f-sale').value; cur.desc = $('f-desc').value;
   cur.image = $('f-image').value.trim(); cur.smartstore = $('f-ss').value.trim(); cur.kmong = $('f-km').value.trim();
   cur.show = $('f-show').checked; cur.example = $('f-ex').checked;
 }
@@ -314,7 +317,7 @@ $('f-file').addEventListener('change', function(){
 });
 
 function summary(){
-  var rows = [['상품명', cur.name], ['카테고리', cur.category], ['가격', cur.price], ['소개글', cur.desc],
+  var rows = [['상품명', cur.name], ['카테고리', cur.category], ['가격', cur.price], ['할인가', cur.sale || '없음'], ['소개글', cur.desc],
     ['썸네일', cur.image ? '있음' : '없음'], ['스마트스토어', cur.smartstore], ['크몽', cur.kmong],
     ['홈페이지 표시', cur.show ? '예' : '숨김'], ['예시 상품', cur.example ? '예' : '아니요']];
   $('sum').innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + (esc(r[1]) || '-') + '</dd>'; }).join('');
@@ -334,7 +337,7 @@ function load(res){
   $('list').innerHTML = ITEMS.length ? ITEMS.map(function(p, i){
     var s = imgSrc(p.image);
     return '<div class="item' + (p.show ? '' : ' off') + '">' + (s ? '<img alt="" referrerpolicy="no-referrer" src="' + esc(s) + '">' : '<span class="ph"></span>') +
-      '<div class="t"><b>' + esc(p.name) + '</b><small>' + esc(p.category) + ' · ' + esc(p.price) + (p.show ? '' : ' · 숨김') + '</small></div>' +
+      '<div class="t"><b>' + esc(p.name) + '</b><small>' + esc(p.category) + ' · ' + esc(p.price) + (p.sale ? ' → ' + esc(p.sale) : '') + (p.show ? '' : ' · 숨김') + '</small></div>' +
       '<div class="act"><button class="btn" type="button" data-e="' + i + '">수정</button><button class="btn" type="button" data-h="' + i + '">' + (p.show ? '숨기기' : '보이기') + '</button><button class="btn del" type="button" data-d="' + i + '">삭제</button></div></div>';
   }).join('') : '<p class="hint">아직 상품이 없어요.</p>';
 }

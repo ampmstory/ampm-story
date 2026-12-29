@@ -6,7 +6,7 @@ const SHEET_ID = "1CppU3KpHWrqLSe0a4dD1V7XUI7ZFDgv2O-E2IZDUQ98";
 const CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=0&single=true&output=csv`;
 const OUT = "data/products.json";
 
-const COLS = { "표시": "show", "상품명": "name", "카테고리": "category", "가격": "price", "소개글": "desc",
+const COLS = { "표시": "show", "상품명": "name", "카테고리": "category", "가격": "price", "할인가": "sale", "소개글": "desc",
   "썸네일 이미지": "image", "스마트스토어 링크": "smartstore", "크몽 링크": "kmong", "예시 상품": "example" };
 const CATS = { "플래너": "planner", "쓰기 노트": "writing", "캔바 템플릿": "canva", "PPT 서식": "ppt", "스티커": "sticker" };
 const yes = v => /^(true|y|yes|o|1|예|표시)$/i.test(String(v ?? "").trim());

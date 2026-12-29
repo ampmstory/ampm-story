@@ -111,6 +111,8 @@ section{padding-block:64px}
 .card h3{font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card p{font-size:13px;color:var(--muted);margin:0;flex:1;white-space:pre-line;line-height:1.6}
 .card .price{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px}
+.card .price del{display:block;font-size:12px;font-weight:400;line-height:1.4;color:var(--muted)}
+.card .price .off{color:#C8102E;margin-right:4px}
 .card .buy{display:flex;gap:6px;margin-top:10px}
 .card .buy a{flex:1;text-align:center;font-size:12px;padding:8px 0;border-radius:6px;border:1px solid var(--accent);color:var(--accent);font-weight:500}
 .card .buy a:first-child{background:var(--accent);color:var(--accent-ink)}
@@ -255,6 +257,14 @@ const link = u => { const t = String(u ?? "").trim(); return /^https?:\/\//i.tes
 const driveId = u => { const t = String(u ?? ""); if (!/(drive|docs)\.google\.com/.test(t)) return ""; const m = t.match(/\/d\/([\w-]{20,})/) || t.match(/[?&]id=([\w-]{20,})/); return m ? m[1] : ""; };
 const img = u => { const t = String(u ?? "").trim(); const id = driveId(t); if (id) return `https://lh3.googleusercontent.com/d/${id}=w1000`; return (/^https?:\/\//i.test(t) || /^[\w./ ()가-힣_-]+\.(jpe?g|png|webp|gif)$/i.test(t)) ? t : ""; };
 const won = v => { const t = String(v ?? "").trim(); return /^[\d,]+$/.test(t) ? Number(t.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : t; };
+const num = v => { const t = String(v ?? "").replace(/[\s,원]/g, ""); return /^\d+$/.test(t) ? Number(t) : 0; };
+/* 할인가가 가격(기존가)보다 낮을 때만 취소선·할인율·할인가로, 아니면 가격 하나만. 할인율은 스마트스토어처럼 소수점 버림 */
+const priceHTML = p => {
+  const was = num(p.price), now = num(p.sale);
+  if (!now || now >= was) return esc(won(p.price));
+  const off = Math.floor((was - now) * 100 / was);
+  return `<del aria-label="기존가 ${esc(won(was))}">${esc(won(was))}</del>${off ? `<span class="off">${off}%</span>` : ''}<span>${esc(won(now))}</span>`;
+};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadJSON(path){
   try { const r = await fetch(path, {cache:"no-store"}); if (!r.ok) throw 0; return await r.json(); }
@@ -274,7 +284,7 @@ function parseCSV(text){
   if (f !== "" || row.length){ row.push(f); rows.push(row); }
   return rows;
 }
-const COLS = {"표시":"show","상품명":"name","카테고리":"category","가격":"price","소개글":"desc","썸네일 이미지":"image","스마트스토어 링크":"smartstore","크몽 링크":"kmong","예시 상품":"example"};
+const COLS = {"표시":"show","상품명":"name","카테고리":"category","가격":"price","할인가":"sale","소개글":"desc","썸네일 이미지":"image","스마트스토어 링크":"smartstore","크몽 링크":"kmong","예시 상품":"example"};
 const yes = v => /^(true|y|yes|o|1|예|표시)$/i.test(String(v ?? "").trim());
 const catId = v => { const t = String(v ?? "").trim(); const c = CATEGORIES.find(c => c.id === t || c.name === t || c.name.replace(/\s/g,"") === t.replace(/\s/g,"")); return c ? c.id : t; };
 async function loadSheet(){
@@ -329,7 +339,7 @@ function renderGrid(){
       ${p.example ? '<span class="ex">예시 상품</span>' : ''}
       <span class="cat-name">${catName(p.category)}</span>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      <div class="price">${esc(won(p.price))}</div>
+      <div class="price">${priceHTML(p)}</div>
       <div class="buy">
         ${link(p.smartstore) ? `<a href="${esc(link(p.smartstore))}" target="_blank" rel="noopener">스마트스토어</a>` : ''}
         ${link(p.kmong) ? `<a href="${esc(link(p.kmong))}" target="_blank" rel="noopener">크몽</a>` : ''}
