@@ -2,8 +2,9 @@
 // 사이트는 시트를 직접 읽고, 시트를 못 읽을 때만 이 백업을 보여 줘요.
 import { readFile, writeFile } from "node:fs/promises";
 
-const SHEET_ID = "1CppU3KpHWrqLSe0a4dD1V7XUI7ZFDgv2O-E2IZDUQ98";
-const CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=0&single=true&output=csv`;
+// index.html의 SHEET_PUB과 같은 값(웹에 게시 주소)
+const SHEET_PUB = "2PACX-1vREk0WJo4vUyPInZ2kKP4FY8B3BhKrqhT9q93w1DgImhDvES3j7gRDgf8IgWXB4P8juVBAbmsL-x1Mt";
+const CSV = `https://docs.google.com/spreadsheets/d/e/${SHEET_PUB}/pub?gid=0&single=true&output=csv`;
 const OUT = "data/products.json";
 
 const COLS = { "표시": "show", "상품명": "name", "카테고리": "category", "가격": "price", "할인가": "sale", "소개글": "desc",
