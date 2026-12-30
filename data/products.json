@@ -19,7 +19,7 @@
       "image": "https://drive.google.com/file/d/1JrEINsL03AiUXojVJaOPNqhFGHUKSPi2/view",
       "smartstore": "https://naver.me/xeFRtxJm",
       "kmong": "",
-      "example": true,
+      "example": false,
       "sale": "3900"
     },
     {
@@ -30,7 +30,7 @@
       "image": "https://drive.google.com/file/d/1AbcCxE9ORtqgtXDCg5c72OKxGYmBR0OE/view",
       "smartstore": "https://m.smartstore.naver.com/ampmstory/products/13753495992",
       "kmong": "",
-      "example": true,
+      "example": false,
       "sale": "5900"
     },
     {
@@ -41,7 +41,7 @@
       "image": "https://drive.google.com/file/d/1-MWqOJfRbd1SxQxRmNOlB7k-8y8TrwQZ/view",
       "smartstore": "https://smartstore.naver.com/ampmstory/products/13803678150",
       "kmong": "",
-      "example": true,
+      "example": false,
       "sale": "2900"
     },
     {
@@ -98,6 +98,17 @@
       "kmong": "",
       "example": false,
       "sale": "1900"
+    },
+    {
+      "name": "식비절약 식단 플래너 만년형 PDF 굿노트 주간 월간 식단표 장보기 가계부 AMPM",
+      "category": "planner",
+      "price": "7900",
+      "desc": "오늘 뭐 먹지? 고민도 식비도 줄이고 싶은 분\n주간·월간 식단표와 장보기, 가계부를 한 번에\n날짜 없는 만년형 PDF 182쪽 + 스티커 34종",
+      "image": "https://drive.google.com/file/d/1VpEY9rlQaN6tplpLgTHnndLvj5Q5kmZ2/view",
+      "smartstore": "https://smartstore.naver.com/ampmstory/products/13849514888",
+      "kmong": "",
+      "example": false,
+      "sale": "3900"
     }
   ]
 }
