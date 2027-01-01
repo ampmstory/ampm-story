@@ -109,6 +109,28 @@
       "kmong": "",
       "example": false,
       "sale": "3900"
+    },
+    {
+      "name": "우리 강아지 맞춤 디지털 다이어리 반려견 건강관리 굿노트 플래너",
+      "category": "planner",
+      "price": "19900",
+      "desc": "사진 한 장으로 만드는, 세상에 하나뿐인 우리 강아지 다이어리.\n이름과 모습을 담은 가죽공예풍 표지로 맞춤 제작해 드려요.\n52주 돌봄 기록부터 병원·추억 기록까지 83쪽 + 스티커북",
+      "image": "https://drive.google.com/file/d/1wUjc3L7tNtCX0wX2lqXldqjP-vGvx36I/view",
+      "smartstore": "https://naver.me/G6RjwUf1",
+      "kmong": "",
+      "example": false,
+      "sale": "9900"
+    },
+    {
+      "name": "LIST NOTE 만년형 디지털 리스트 노트 PDF 가로 세로 2권",
+      "category": "planner",
+      "price": "3900",
+      "desc": "정해진 양식은 있지만, 정해진 쓰임은 없어요.\n할 일·장보기·여행 준비까지 자유롭게 적는 만년형 리스트 노트.\n전체형·2분할·4분할·무지, 가로·세로 2권 총 404쪽",
+      "image": "https://drive.google.com/file/d/1wm3T8D8JVD6TtSvsDnyNQumsKpBjl3Ts/view",
+      "smartstore": "https://naver.me/xCjTV9XW",
+      "kmong": "",
+      "example": false,
+      "sale": "2900"
     }
   ]
 }
