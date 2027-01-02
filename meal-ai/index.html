@@ -394,6 +394,8 @@ body.onb .gear,body.onb .exbtn{display:none}
   .tabs{gap:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 아이폰은 글자가 16px보다 작은 입력칸을 누르면 화면을 확대해서 오른쪽이 잘려요 */
+@media(pointer:coarse){input,select,textarea,.field{font-size:16px!important}}
 @media(max-width:560px){.rcprev .qform{grid-template-columns:1fr 1fr}.rcprev .qform #rc-store{grid-column:1/-1}}
 </style>
 
